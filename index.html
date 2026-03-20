@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lovable → GitHub → Antigravity Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --border: #252a38;
+    --accent1: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8eaf2;
+    --text-muted: #8891aa;
+    --text-dim: #555f78;
+    --glow1: rgba(108,99,255,0.15);
+    --glow2: rgba(0,212,170,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 48px 32px;
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(0,212,170,0.05));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(108,99,255,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: #a09aff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header-badge::before { content: '⚡'; }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, #a09aff 70%, #00d4aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+
+  /* Flow indicator */
+  .flow-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .flow-node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .flow-node.lovable { border-color: rgba(255,107,107,0.4); color: #ff9a9a; }
+  .flow-node.github { border-color: rgba(255,209,102,0.4); color: #ffd166; }
+  .flow-node.antigravity { border-color: rgba(0,212,170,0.4); color: #00d4aa; }
+
+  .flow-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    padding: 0 4px;
+  }
+
+  /* Section heading */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0 16px;
+  }
+
+  .section-label .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .pill-red { background: rgba(255,107,107,0.15); color: #ff9a9a; border: 1px solid rgba(255,107,107,0.3); }
+  .pill-yellow { background: rgba(255,209,102,0.15); color: #ffd166; border: 1px solid rgba(255,209,102,0.3); }
+  .pill-green { background: rgba(0,212,170,0.15); color: #00d4aa; border: 1px solid rgba(0,212,170,0.3); }
+  .pill-purple { background: rgba(108,99,255,0.15); color: #a09aff; border: 1px solid rgba(108,99,255,0.3); }
+
+  .section-label h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Step cards */
+  .steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .step-card.red::before { background: linear-gradient(180deg, #ff6b6b, transparent); }
+  .step-card.yellow::before { background: linear-gradient(180deg, #ffd166, transparent); }
+  .step-card.green::before { background: linear-gradient(180deg, #00d4aa, transparent); }
+  .step-card.purple::before { background: linear-gradient(180deg, #6c63ff, transparent); }
+
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .num-red { background: rgba(255,107,107,0.1); color: #ff9a9a; border: 1px solid rgba(255,107,107,0.25); }
+  .num-yellow { background: rgba(255,209,102,0.1); color: #ffd166; border: 1px solid rgba(255,209,102,0.25); }
+  .num-green { background: rgba(0,212,170,0.1); color: #00d4aa; border: 1px solid rgba(0,212,170,0.25); }
+  .num-purple { background: rgba(108,99,255,0.1); color: #a09aff; border: 1px solid rgba(108,99,255,0.25); }
+
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .step-content p, .step-content li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .step-content ul {
+    list-style: none;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .step-content li::before {
+    content: '→ ';
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Code block */
+  .code-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #a09aff;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+
+  .code-block .comment { color: var(--text-dim); }
+  .code-block .cmd { color: #00d4aa; }
+
+  /* Alert boxes */
+  .alert {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .alert-warning {
+    background: rgba(255,209,102,0.08);
+    border: 1px solid rgba(255,209,102,0.2);
+    color: #e8c97a;
+  }
+
+  .alert-tip {
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    color: #7de8d4;
+  }
+
+  .alert-info {
+    background: rgba(108,99,255,0.08);
+    border: 1px solid rgba(108,99,255,0.2);
+    color: #a09aff;
+  }
+
+  /* Tag chips */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .tag-required { background: rgba(255,107,107,0.15); color: #ff9a9a; }
+  .tag-optional { background: rgba(108,99,255,0.15); color: #a09aff; }
+  .tag-important { background: rgba(255,209,102,0.15); color: #ffd166; }
+
+  /* Divider */
+  .phase-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .phase-divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  .phase-divider-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Summary box */
+  .summary-box {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(0,212,170,0.05));
+    border: 1px solid rgba(108,99,255,0.25);
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 40px;
+  }
+
+  .summary-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #a09aff;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  .footer-note {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    text-align: center;
+  }
+
+  .footer-note strong { color: var(--text-muted); }
+
+  /* Copy button */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.3);
+    color: #a09aff;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 24px;
+  }
+
+  .copy-btn:hover {
+    background: rgba(108,99,255,0.2);
+    border-color: rgba(108,99,255,0.5);
+  }
+
+  .center { text-align: center; }
+
+  /* Alternative method route */
+  .alt-method-wrapper {
+    margin: 40px 0;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .alt-method-header {
+    background: linear-gradient(135deg, rgba(255,138,0,0.12), rgba(255,200,0,0.06));
+    border-bottom: 1px solid rgba(255,138,0,0.2);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .alt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,138,0,0.15);
+    border: 1px solid rgba(255,138,0,0.35);
+    color: #ffaa44;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .alt-method-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffd0a0;
+    flex: 1;
+  }
+
+  .alt-method-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    width: 100%;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+
+  .alt-method-body {
+    background: rgba(255,138,0,0.03);
+    padding: 24px 28px;
+  }
+
+  .alt-steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-card.orange::before { background: linear-gradient(180deg, #ff8a00, transparent); }
+  .num-orange { background: rgba(255,138,0,0.1); color: #ffaa44; border: 1px solid rgba(255,138,0,0.25); }
+  .pill-orange { background: rgba(255,138,0,0.15); color: #ffaa44; border: 1px solid rgba(255,138,0,0.3); }
+
+  .vs-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0 0;
+  }
+
+  .vs-divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  .vs-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .route-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0 0;
+  }
+
+  .route-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .route-card.method-a { border-color: rgba(255,209,102,0.3); }
+  .route-card.method-b { border-color: rgba(255,138,0,0.3); }
+
+  .route-card .route-icon { font-size: 28px; margin-bottom: 8px; }
+  .route-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .route-card.method-a h4 { color: #ffd166; }
+  .route-card.method-b h4 { color: #ffaa44; }
+  .route-card p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  @media (max-width: 600px) {
+    .step-card { grid-template-columns: 40px 1fr; gap: 12px; }
+    .step-num { width: 40px; height: 40px; font-size: 14px; }
+    .flow-bar { justify-content: center; }
+    .route-selector { grid-template-columns: 1fr; }
+    .alt-method-header, .alt-method-body { padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badge">Team Task — Dev Workflow</div>
+    <h1>Lovable → GitHub → Antigravity</h1>
+    <p class="header-sub">
+      A complete step-by-step guide for moving your Lovable projects into Google's Antigravity IDE. Two methods available — pick the one that works best for you. Follow every step carefully — don't skip ahead.
+    </p>
+    <div class="flow-bar">
+      <div class="flow-node lovable">🎨 Lovable</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node github">🐙 GitHub</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node antigravity">🪐 Antigravity</div>
+    </div>
+  </div>
+
+  <!-- ─────────── PHASE 1 ─────────── -->
+  <div class="section-label">
+    <span class="pill pill-red">Phase 1</span>
+    <h2>Export from Lovable to GitHub</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step-card red">
+      <div class="step-num num-red">01</div>
+      <div class="step-content">
+        <h3>Create or log in to a GitHub account <span class="tag tag-required">REQUIRED</span></h3>
+        <p>If you don't have one yet, go to <strong>github.com</strong> and sign up for free. Takes about 2 minutes. If you already have an account, make sure you're logged in.</p>
+      </div>
+    </div>
+
+    <div class="step-card red">
+      <div class="step-num num-red">02</div>
+      <div class="step-content">
+        <h3>Open your project in Lovable</h3>
+        <p>Log in to <strong>lovable.dev</strong>, go to your project dashboard, and click on the specific project you want to migrate. Make sure all your recent work is saved before proceeding.</p>
+      </div>
+    </div>
+
+    <div class="step-card red">
+      <div class="step-num num-red">03</div>
+      <div class="step-content">
+        <h3>Connect your GitHub account to Lovable</h3>
+        <ul>
+          <li>In the Lovable editor, look for the <strong>GitHub icon</strong> in the top bar (or go to <strong>Settings → Connectors → GitHub</strong>)</li>
+          <li>Click <strong>"Connect GitHub"</strong> and authorize Lovable to access your GitHub account</li>
+          <li>Choose whether to install the Lovable app on your <strong>personal account</strong> or an <strong>organization</strong></li>
+          <li>Select <strong>"All repositories"</strong> or only selected ones, then click <strong>"Install & Authorize"</strong></li>
+        </ul>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠️</span>
+          <div>Only <strong>workspace admins and owners</strong> can manage the GitHub integration. If you're not the admin, ask your workspace owner to do this step.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card red">
+      <div class="step-num num-red">04</div>
+      <div class="step-content">
+        <h3>Connect your project to a GitHub repo</h3>
+        <ul>
+          <li>After authorizing, click <strong>"Connect project"</strong> in the GitHub settings</li>
+          <li>Lovable will automatically create a new GitHub repository with all your project code</li>
+          <li>Note the exact name of the repository that gets created — <strong>write it down</strong></li>
+          <li>Wait for the sync to complete (you'll see a confirmation message)</li>
+        </ul>
+        <div class="alert alert-warning">
+          <span class="alert-icon">🚨</span>
+          <div><strong>Critical:</strong> Never rename, move, or delete the GitHub repository after connecting. Doing so breaks the sync and Lovable won't be able to reconnect to it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card red">
+      <div class="step-num num-red">05</div>
+      <div class="step-content">
+        <h3>Verify the export on GitHub</h3>
+        <ul>
+          <li>Go to <strong>github.com</strong> and check your repositories</li>
+          <li>You should see the new repo with all your project files</li>
+          <li>Click into it and confirm the code looks correct</li>
+          <li>Copy the repository URL (e.g. <code>https://github.com/yourname/your-project</code>)</li>
+        </ul>
+        <div class="alert alert-tip">
+          <span class="alert-icon">✅</span>
+          <div>Once connected, any changes you make in Lovable will <strong>automatically sync to GitHub</strong>. You can still use Lovable for quick edits while developing in Antigravity for bigger changes.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─────────── ROUTE SELECTOR ─────────── -->
+  <div class="vs-divider" style="margin: 36px 0 0;">
+    <div class="vs-divider-line"></div>
+    <div class="vs-badge">⚡ NOW CHOOSE YOUR ROUTE TO ANTIGRAVITY</div>
+    <div class="vs-divider-line"></div>
+  </div>
+
+  <div class="route-selector">
+    <div class="route-card method-a">
+      <div class="route-icon">🔗</div>
+      <h4>Method A — Clone via GitHub</h4>
+      <p>Connect GitHub to Antigravity and clone the repo directly. Best for ongoing collaboration and team sync.</p>
+    </div>
+    <div class="route-card method-b">
+      <div class="route-icon">📦</div>
+      <h4>Method B — Download ZIP / RAR</h4>
+      <p>Download your project as a ZIP file and open it directly in Antigravity. No GitHub connection needed — quick and simple.</p>
+    </div>
+  </div>
+
+  <!-- ─────────── METHOD B — ZIP/RAR ALTERNATIVE ─────────── -->
+  <div class="alt-method-wrapper" style="margin-top: 32px;">
+    <div class="alt-method-header">
+      <span class="alt-badge">📦 Method B</span>
+      <h2>Open in Antigravity via ZIP / RAR Download</h2>
+      <p>Don't want to connect GitHub to Antigravity? No problem. You can download your project files directly from GitHub as a ZIP, extract them on your computer, and open the folder straight in Antigravity. This is the fastest way to get started with no account linking required.</p>
+    </div>
+    <div class="alt-method-body">
+      <div class="alt-steps-grid">
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B1</div>
+          <div class="step-content">
+            <h3>Make sure your project is on GitHub first</h3>
+            <p>Complete <strong>Phase 1 Steps 01–05</strong> above to get your Lovable project onto GitHub. Once the repository exists on GitHub, come back here and follow Method B from this point forward.</p>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B2</div>
+          <div class="step-content">
+            <h3>Download your project as a ZIP from GitHub</h3>
+            <ul>
+              <li>Go to <strong>github.com</strong> and open your project repository</li>
+              <li>Click the green <strong>"Code"</strong> button (top right area of the file list)</li>
+              <li>In the dropdown, click <strong>"Download ZIP"</strong></li>
+              <li>GitHub will download a <code>.zip</code> file of your entire project to your computer</li>
+            </ul>
+            <div class="alert alert-info">
+              <span class="alert-icon">ℹ️</span>
+              <div>The downloaded file will be named something like <code>your-project-main.zip</code>. This contains <strong>all your project code</strong> exactly as it exists on GitHub at that moment.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B3</div>
+          <div class="step-content">
+            <h3>Convert ZIP to RAR (optional) <span class="tag tag-optional">OPTIONAL</span></h3>
+            <p>If your team prefers RAR format for sharing or archiving:</p>
+            <ul>
+              <li>Download and install <strong>WinRAR</strong> (win-rar.com) or <strong>7-Zip</strong> (7-zip.org) — both are free</li>
+              <li>Right-click the downloaded <code>.zip</code> file</li>
+              <li>Select <strong>"Add to archive"</strong> → choose <strong>RAR</strong> format → click OK</li>
+              <li>You now have a <code>.rar</code> file you can share with your team via Slack or Drive</li>
+            </ul>
+            <div class="alert alert-tip">
+              <span class="alert-icon">💡</span>
+              <div>You can <strong>skip this step entirely</strong> if you're working alone. Antigravity can open a regular ZIP folder just as easily — no need to convert to RAR unless your team requires it.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B4</div>
+          <div class="step-content">
+            <h3>Extract the ZIP / RAR file</h3>
+            <ul>
+              <li>Locate the downloaded <code>.zip</code> or <code>.rar</code> file in your <strong>Downloads</strong> folder</li>
+              <li>Right-click the file and select <strong>"Extract All"</strong> (Windows) or double-click to open (Mac)</li>
+              <li>Choose a destination folder — for example: <code>Documents/Projects/your-project-name</code></li>
+              <li>Click <strong>Extract</strong> and wait for it to finish</li>
+              <li>You should now have a folder with all your project files inside</li>
+            </ul>
+            <div class="alert alert-warning">
+              <span class="alert-icon">⚠️</span>
+              <div>Do <strong>not</strong> open or edit files from inside the ZIP/RAR directly. Always extract first, then open the extracted folder. Working inside a compressed archive will cause errors.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B5</div>
+          <div class="step-content">
+            <h3>Install Antigravity and sign in</h3>
+            <ul>
+              <li>Go to <strong>antigravity.google</strong> and download the version for your operating system</li>
+              <li>Run the installer and open Antigravity</li>
+              <li>Click <strong>"Sign in with Google"</strong> and use your Gmail account</li>
+              <li>You'll arrive at the <strong>Welcome Screen / Agent Manager</strong></li>
+            </ul>
+            <div class="alert alert-info">
+              <span class="alert-icon">ℹ️</span>
+              <div>If you've already installed Antigravity, skip directly to the next step.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B6</div>
+          <div class="step-content">
+            <h3>Open the extracted project folder in Antigravity</h3>
+            <ul>
+              <li>In Antigravity's Welcome Screen, click <strong>"Open Folder"</strong></li>
+              <li>Navigate to the folder where you extracted your project (e.g. <code>Documents/Projects/your-project-name</code>)</li>
+              <li>Select the <strong>root folder</strong> of the project (the one that contains <code>package.json</code>)</li>
+              <li>Click <strong>Open</strong> — Antigravity will load your project</li>
+            </ul>
+            <div class="code-block">
+              <span class="comment"># Your project folder should look something like this:</span><br>
+              <span class="cmd">your-project-main/</span><br>
+              <span class="cmd">&nbsp;&nbsp;├── package.json &nbsp;&nbsp;&nbsp;← open THIS folder in Antigravity</span><br>
+              <span class="cmd">&nbsp;&nbsp;├── src/</span><br>
+              <span class="cmd">&nbsp;&nbsp;├── public/</span><br>
+              <span class="cmd">&nbsp;&nbsp;└── index.html</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B7</div>
+          <div class="step-content">
+            <h3>Install dependencies and run the project</h3>
+            <p>Open the built-in terminal in Antigravity (or just tell the agent) and run:</p>
+            <div class="code-block">
+              <span class="comment"># Install all project packages:</span><br>
+              <span class="cmd">npm install</span><br><br>
+              <span class="comment"># Start the development server:</span><br>
+              <span class="cmd">npm run dev</span>
+            </div>
+            <div class="alert alert-tip">
+              <span class="alert-icon">🤖</span>
+              <div>You can also type in the Antigravity agent chat: <em>"Install dependencies and start the dev server"</em> — it will handle the terminal commands for you automatically.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-card orange">
+          <div class="step-num num-orange">B8</div>
+          <div class="step-content">
+            <h3>Continue building, extending, or scaling your project</h3>
+            <p>You're now fully inside Antigravity with your project loaded. From here, follow <strong>Phase 3 (Steps 10–14)</strong> below to add missing modules, complete unfinished features, or scale the project using the AI agent — exactly the same as Method A.</p>
+            <div class="alert alert-warning">
+              <span class="alert-icon">📌</span>
+              <div><strong>Important note:</strong> Since you didn't clone from GitHub, your changes in Antigravity won't automatically sync back to GitHub. When you're done making changes, you'll need to <strong>manually push</strong> your updated files back to GitHub (or re-zip and share with your team). See Step 13 for push instructions.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────── METHOD A CONTINUES ─────────── -->
+  <div class="vs-divider" style="margin: 36px 0 24px;">
+    <div class="vs-divider-line"></div>
+    <div class="vs-badge">🔗 Method A — Continue here</div>
+    <div class="vs-divider-line"></div>
+  </div>
+
+  <!-- ─────────── PHASE 2 ─────────── -->
+  <div class="phase-divider">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-badge">🐙 Project is now on GitHub</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section-label">
+    <span class="pill pill-yellow">Phase 2</span>
+    <h2>Set Up Google Antigravity IDE <span style="font-size:13px; font-weight:400; color: var(--text-dim);">(Method A — GitHub Clone)</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step-card yellow">
+      <div class="step-num num-yellow">06</div>
+      <div class="step-content">
+        <h3>Download & Install Antigravity</h3>
+        <ul>
+          <li>Go to <strong>antigravity.google</strong> and download the version for your operating system (Windows / macOS / Linux)</li>
+          <li>Run the installer and follow the on-screen instructions</li>
+          <li>Launch the Antigravity application once installed</li>
+        </ul>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <div>Antigravity is Google's free, experimental <strong>agent-first IDE</strong>. Unlike regular code editors, it can autonomously plan and execute complex tasks across your editor, terminal, and browser. You'll need a <strong>personal Google (Gmail) account</strong> to sign in.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card yellow">
+      <div class="step-num num-yellow">07</div>
+      <div class="step-content">
+        <h3>Sign in with your Google account</h3>
+        <ul>
+          <li>When Antigravity opens, click <strong>"Sign in with Google"</strong></li>
+          <li>Use your personal Gmail account (work or personal)</li>
+          <li>Authorize the app when prompted</li>
+          <li>You'll land on the <strong>Welcome Screen / Agent Manager</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card yellow">
+      <div class="step-num num-yellow">08</div>
+      <div class="step-content">
+        <h3>Clone your GitHub project into Antigravity</h3>
+        <ul>
+          <li>From the Welcome Screen, choose <strong>"Clone a repository"</strong> (or open Agent Manager → Workspaces → New Workspace)</li>
+          <li>Paste your GitHub repository URL (from Step 05)</li>
+          <li>Choose a local folder where the project will be saved on your computer</li>
+          <li>Click <strong>Clone / Open</strong> and wait for Antigravity to load the project</li>
+        </ul>
+        <div class="code-block">
+          <span class="comment"># Your repo URL will look like this:</span><br>
+          <span class="cmd">https://github.com/your-username/your-project-name</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card yellow">
+      <div class="step-num num-yellow">09</div>
+      <div class="step-content">
+        <h3>Install project dependencies</h3>
+        <p>Once the project opens, Antigravity may automatically detect your project type. If not, open the built-in terminal and run:</p>
+        <div class="code-block">
+          <span class="comment"># For most Lovable projects (React/Vite/Next.js):</span><br>
+          <span class="cmd">npm install</span><br><br>
+          <span class="comment"># Then run the development server:</span><br>
+          <span class="cmd">npm run dev</span>
+        </div>
+        <div class="alert alert-tip">
+          <span class="alert-icon">💡</span>
+          <div>You can also just <strong>tell the Antigravity agent</strong> in plain English: <em>"Install dependencies and run the development server"</em> — it will do it for you automatically.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─────────── PHASE 3 ─────────── -->
+  <div class="phase-divider">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-badge">🪐 Project is now in Antigravity</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section-label">
+    <span class="pill pill-green">Phase 3</span>
+    <h2>Continue, Extend & Scale in Antigravity</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step-card green">
+      <div class="step-num num-green">10</div>
+      <div class="step-content">
+        <h3>Add new modules or incomplete features using the Agent</h3>
+        <p>This is where Antigravity shines. Instead of writing every line of code yourself, describe what you need to the AI agent in plain language. For example:</p>
+        <div class="code-block">
+          <span class="comment"># Example prompts you can type to the Antigravity agent:</span><br><br>
+          <span class="cmd">"Add a user authentication module with login and signup pages"</span><br>
+          <span class="cmd">"Build a dashboard with charts showing monthly sales data"</span><br>
+          <span class="cmd">"The payment flow is incomplete — finish it using Stripe"</span><br>
+          <span class="cmd">"Add a dark mode toggle to the navbar"</span>
+        </div>
+        <div class="alert alert-tip">
+          <span class="alert-icon">🤖</span>
+          <div>The agent will create an <strong>Implementation Plan</strong> before touching any code. Review the plan, and click <strong>"Approve Plan"</strong> only when you're happy with it. This prevents unwanted changes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card green">
+      <div class="step-num num-green">11</div>
+      <div class="step-content">
+        <h3>Work on unfinished parts of the project</h3>
+        <ul>
+          <li>If a section was left incomplete in Lovable, open that file in Antigravity's editor and describe what's missing to the agent</li>
+          <li>You can also manually edit code in the <strong>Editor View</strong> just like VS Code</li>
+          <li>Use the agent for complex logic and the editor for small tweaks</li>
+        </ul>
+        <div class="alert alert-info">
+          <span class="alert-icon">ℹ️</span>
+          <div>Antigravity can browse the web, run terminal commands, read/write files, and review its own output — all autonomously. You're the reviewer, not the coder.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card green">
+      <div class="step-num num-green">12</div>
+      <div class="step-content">
+        <h3>Connect GitHub MCP for seamless Git workflow <span class="tag tag-optional">OPTIONAL</span></h3>
+        <ul>
+          <li>In Antigravity, click the <strong>⋯ menu → MCP Servers → MCP Store</strong></li>
+          <li>Find and install the <strong>GitHub MCP Server</strong></li>
+          <li>Enter your <strong>GitHub Personal Access Token (PAT)</strong> when prompted</li>
+          <li>Now the agent can commit, push, and manage branches directly from within Antigravity</li>
+        </ul>
+        <div class="alert alert-tip">
+          <span class="alert-icon">💡</span>
+          <div>To get a GitHub PAT: go to <strong>GitHub → Settings → Developer Settings → Personal Access Tokens → Generate New Token</strong>. Give it <em>repo</em> access.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card green">
+      <div class="step-num num-green">13</div>
+      <div class="step-content">
+        <h3>Save your work back to GitHub (commit & push)</h3>
+        <p>After making changes in Antigravity, push them back to GitHub so the team stays in sync:</p>
+        <div class="code-block">
+          <span class="comment"># Option A — Use the Source Control panel in Antigravity (left sidebar)</span><br>
+          <span class="comment"># Stage changes → Write a commit message → Click Commit → Sync</span><br><br>
+          <span class="comment"># Option B — Use the terminal:</span><br>
+          <span class="cmd">git add .</span><br>
+          <span class="cmd">git commit -m "feat: added new module / completed X feature"</span><br>
+          <span class="cmd">git push origin main</span>
+        </div>
+        <div class="alert alert-warning">
+          <span class="alert-icon">⚠️</span>
+          <div>If you continue to make edits in <strong>Lovable after connecting to GitHub</strong>, those changes will also sync. Be careful to avoid <strong>merge conflicts</strong> by communicating with the team about who is editing where.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card green">
+      <div class="step-num num-green">14</div>
+      <div class="step-content">
+        <h3>Scale your project with Antigravity Rules & Workflows <span class="tag tag-optional">OPTIONAL</span></h3>
+        <ul>
+          <li>Go to <strong>Antigravity → Settings → Customizations → Manage</strong></li>
+          <li>Set up <strong>Rules</strong> to tell the agent your coding standards (e.g. "always use TypeScript", "use Tailwind for styling")</li>
+          <li>Set up <strong>Workflows</strong> for recurring tasks (e.g. "when I say deploy, run build and push to Vercel")</li>
+          <li>This prevents you from repeating the same context every session</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─────────── PHASE 4 ─────────── -->
+  <div class="phase-divider">
+    <div class="phase-divider-line"></div>
+    <div class="phase-divider-badge">🚀 Deploy Your Project</div>
+    <div class="phase-divider-line"></div>
+  </div>
+
+  <div class="section-label">
+    <span class="pill pill-purple">Phase 4</span>
+    <h2>Deploy & Go Live <span class="tag tag-optional">WHEN READY</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="steps-grid">
+
+    <div class="step-card purple">
+      <div class="step-num num-purple">15</div>
+      <div class="step-content">
+        <h3>Connect your GitHub repo to a hosting platform</h3>
+        <p>Once your project is on GitHub, you can deploy it to production in minutes using platforms that connect directly to your repository:</p>
+        <ul>
+          <li><strong>Vercel</strong> — best for React / Next.js projects (vercel.com)</li>
+          <li><strong>Netlify</strong> — great for static and Jamstack sites (netlify.com)</li>
+          <li><strong>Cloudflare Pages</strong> — fast global CDN (pages.cloudflare.com)</li>
+        </ul>
+        <div class="alert alert-tip">
+          <span class="alert-icon">🚀</span>
+          <div>All three platforms above offer <strong>free tiers</strong> and deploy automatically every time you push to GitHub. Just sign up, import your GitHub repo, and click Deploy.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card purple">
+      <div class="step-num num-purple">16</div>
+      <div class="step-content">
+        <h3>Set up environment variables on your host</h3>
+        <p>Lovable projects often use backend services like <strong>Supabase</strong>. You'll need to add your environment variables (API keys) to your hosting platform's settings so the app works correctly in production.</p>
+        <div class="code-block">
+          <span class="comment"># Common env variables for Lovable projects:</span><br>
+          <span class="cmd">VITE_SUPABASE_URL=https://xxxx.supabase.co</span><br>
+          <span class="cmd">VITE_SUPABASE_ANON_KEY=your_anon_key_here</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary checklist -->
+  <div class="summary-box">
+    <h3>📋 Quick Checklist — Copy this for your task tracker</h3>
+    <div style="margin-bottom: 14px; padding: 10px 14px; background: rgba(255,138,0,0.07); border: 1px solid rgba(255,138,0,0.2); border-radius: 8px; font-size: 12px; color: #ffaa44; font-family: 'JetBrains Mono', monospace;">
+      ✦ Complete Phase 1 first, then choose Method A or Method B to get into Antigravity
+    </div>
+    <div class="checklist">
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 1:</strong> GitHub account created and logged in</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 1:</strong> Lovable project opened and saved</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 1:</strong> GitHub connected to Lovable workspace (admin step)</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 1:</strong> Project exported / synced to GitHub repo</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 1:</strong> GitHub repo URL noted and confirmed</span></div>
+      <div style="margin: 8px 0 4px; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">── Method A (GitHub Clone) ──</div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method A:</strong> Google Antigravity downloaded and installed</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method A:</strong> Signed in to Antigravity with Google account</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method A:</strong> GitHub repo cloned into Antigravity</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method A:</strong> Dependencies installed, dev server running</span></div>
+      <div style="margin: 8px 0 4px; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">── Method B (ZIP / RAR Download) ──</div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method B:</strong> Project downloaded as ZIP from GitHub</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method B:</strong> ZIP extracted to a local folder</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method B:</strong> Antigravity installed and signed in</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method B:</strong> Extracted project folder opened in Antigravity</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Method B:</strong> Dependencies installed, dev server running</span></div>
+      <div style="margin: 8px 0 4px; font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">── Both methods continue here ──</div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 3:</strong> Incomplete features / modules added via agent</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 3:</strong> Changes committed and pushed back to GitHub</span></div>
+      <div class="checklist-item"><div class="check-box"></div><span>[ ] <strong>Phase 4:</strong> Project deployed to Vercel / Netlify (when ready)</span></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Questions?</strong> If you get stuck at any step, drop a message in this channel with the step number and a screenshot. Don't spend more than 15 minutes blocked — ask for help. 🙌<br><br>
+    <strong>Key rule:</strong> Never rename or delete your GitHub repository after connecting it to Lovable. Always push changes from Antigravity back to GitHub to keep everything in sync.
+  </div>
+
+</div>
+</body>
+</html>
